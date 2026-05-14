@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Hello</title>
+</head>
+
+<body>
+	<h1>ようこそ本間Web</h1>
+	<p th:text="${memo}"></p><!-- thymeleafの構文 addattributeのmodelのメモ(msgを表示)ｌ-->
+	<!-- th:textは文字列を動的に表示 Controllerでmemoという名前で追加したデータを要素の間に挿入 -->
+	<h3>リンク</h3>
+	<a href="/hello?msg=こんにちは">クエリストリングによるGETパラメータ</a>
+
+	<h3>フォームによるGETパラメータ</h3>
+	<form action="/hello" method="get"><!-- 入力されたメッセージをパラメータとして送信 -->
+		<!--action属性はフォームデータの送信先であるURLを指定 URLパターンを指定-->
+		<input type="text" name="msg"><!--inputはフォーム部品-->
+		<button>送信</button>
+	</form>
+	
+	<h3>フォームによるPOSTパラメータ</h3>
+	<form action="/hello" method="post">
+		<input type="text" name="msg">
+		<button>送信</button>
+	</form>
+</body>
+
+</html>
